@@ -1,4 +1,11 @@
-// Capa 2: Application - src/application/use-cases/lima/RegistrarDescargaLimaUseCase.ts
+/**
+ * ============================================================================
+ * CAPA 2: APPLICATION — CASO DE USO: REGISTRAR DESCARGA EN LIMA
+ * Archivo: src/application/use-cases/lima/RegistrarDescargaLimaUseCase.ts
+ * ============================================================================
+ * Marca la llegada física del lote a Lima ('Recibido') y liquida el pago
+ * a la cuadrilla de descarga (estibadores o cargadores por bulto).
+ */
 
 import { GastoOperativo } from '../../../domain/entities/GastoOperativo.js';
 import { IGastoOperativoRepository } from '../../../domain/repositories/IGastoOperativoRepository.js';
@@ -28,6 +35,9 @@ export class RegistrarDescargaLimaUseCase {
     if (input.tarifaPorJaba <= 0) {
       throw new ValidationError('La tarifa por jaba/bulto debe ser mayor a 0');
     }
+
+    // Marca el lote como formalmente 'Recibido' en Lima con fecha y hora actual
+    await this.acopioRepo.updateEstado(input.acopioId, 'Recibido', new Date());
 
     const montoTotal = Number((input.cantidadJabas * input.tarifaPorJaba).toFixed(2));
     const concepto = input.concepto ?? `Pago de descarga (${input.tipoGasto} - ${input.nombreReceptor}) por ${input.cantidadJabas} jabas`;

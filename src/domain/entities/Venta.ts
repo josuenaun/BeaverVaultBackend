@@ -1,4 +1,12 @@
-// Capa 1: Domain - src/domain/entities/Venta.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD VENTA
+ * Archivo: src/domain/entities/Venta.ts
+ * ============================================================================
+ * Representa la transacción comercial mayorista realizada en un puesto.
+ * Contiene el conjunto de items vendidos (DetalleVenta), el método de pago,
+ * la ubicación física de despacho y calcula el monto total facturado.
+ */
 
 import { ValidationError } from '../errors/DomainError.js';
 import { DetalleVenta } from './DetalleVenta.js';
@@ -64,6 +72,9 @@ export class Venta {
     return this._montoTotal;
   }
 
+  /**
+   * Calcula la sumatoria de los subtotales de cada línea de venta.
+   */
   private calcularMontoTotal(): number {
     const total = this._detalles.reduce((sum, d) => sum + d.subtotal, 0);
     return Number(total.toFixed(2));

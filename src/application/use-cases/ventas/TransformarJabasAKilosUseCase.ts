@@ -1,4 +1,14 @@
-// Capa 2: Application - src/application/use-cases/ventas/TransformarJabasAKilosUseCase.ts
+/**
+ * ============================================================================
+ * CAPA 2: APPLICATION — CASO DE USO: TRANSFORMAR JABAS A KILOS
+ * Archivo: src/application/use-cases/ventas/TransformarJabasAKilosUseCase.ts
+ * ============================================================================
+ * Proceso transaccional en el que una jaba pasa al estado 'Convertida_Kilos'.
+ *
+ * ⚠️ REGLA DE ORO INQUEBRANTABLE DEL NEGOCIO:
+ * ¡NO EXISTE MERMA! El 100% del peso bruto de la jaba se convierte directamente
+ * en kilogramos netos disponibles en la tabla 'inventarios_kilos'.
+ */
 
 import { IJabaRepository } from '../../../domain/repositories/IJabaRepository.js';
 import { IInventarioKilosRepository } from '../../../domain/repositories/IInventarioKilosRepository.js';
@@ -18,12 +28,12 @@ export class TransformarJabasAKilosUseCase {
       throw new ValidationError(`Lote de jaba con ID ${input.jabaId} no encontrado`);
     }
 
-    // Regla de dominio: valida estado y pasa a Convertida_Kilos
+    // 1. Marcar la jaba en estado Convertida_Kilos
     jaba.marcarConvertidaKilos();
     await this.jabaRepo.updateEstado(input.jabaId, 'Convertida_Kilos');
     await this.jabaRepo.updateUbicacion(input.jabaId, input.ubicacionId);
 
-    // Obtener inventario de kilos existente o crear uno nuevo
+    // 2. Obtener registro de inventario de kilos existente o crear uno nuevo
     let inventario = await this.inventarioRepo.findByUbicacionYPalta(
       input.ubicacionId,
       jaba.tipoPalta,
@@ -39,7 +49,7 @@ export class TransformarJabasAKilosUseCase {
       });
     }
 
-    // Regla de negocio crítica: NO HAY MERMA.
+    // 3. Regla de negocio inquebrantable: NO HAY MERMA.
     inventario.ingresarStock(jaba.pesoBruto);
 
     return await this.inventarioRepo.save(inventario);

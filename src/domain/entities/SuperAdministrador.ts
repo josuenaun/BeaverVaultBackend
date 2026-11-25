@@ -1,4 +1,11 @@
-// Capa 1: Domain - src/domain/entities/SuperAdministrador.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD SUPER ADMINISTRADOR
+ * Archivo: src/domain/entities/SuperAdministrador.ts
+ * ============================================================================
+ * Usuario con privilegios globales en toda la plataforma. No está atado a una
+ * empresa específica y puede gestionar empresas, roles y administradores del sistema.
+ */
 
 import { ValidationError } from '../errors/DomainError.js';
 

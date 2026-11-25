@@ -1,4 +1,14 @@
-// Capa 3: Interfaces - src/interfaces/routes/api.routes.ts
+/**
+ * ============================================================================
+ * CAPA 3: INTERFACES — ENRUTADOR PRINCIPAL DE LA API
+ * Archivo: src/interfaces/routes/api.routes.ts
+ * ============================================================================
+ * Composición y cableado de dependencias (Dependency Injection) del backend:
+ * 1. Instancia los repositorios de infraestructura con el pool de PostgreSQL.
+ * 2. Inyecta los repositorios en los casos de uso de aplicación.
+ * 3. Inyecta los casos de uso en los controladores de la capa de interfaz.
+ * 4. Define las rutas públicas (/auth/login) y aplica authMiddleware a las rutas protegidas.
+ */
 
 import { Router } from 'express';
 import { Pool } from 'pg';

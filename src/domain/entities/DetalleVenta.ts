@@ -1,4 +1,11 @@
-// Capa 1: Domain - src/domain/entities/DetalleVenta.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD DETALLE DE VENTA
+ * Archivo: src/domain/entities/DetalleVenta.ts
+ * ============================================================================
+ * Línea de producto individual dentro de una venta.
+ * Registra los kilos vendidos, precio unitario por kilo y calcula el subtotal.
+ */
 
 import { TipoPalta, validarClasificacion } from '../constants/clasificacion.js';
 import { ValidationError } from '../errors/DomainError.js';

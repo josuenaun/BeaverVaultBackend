@@ -1,4 +1,12 @@
-// Capa 1: Domain - src/domain/entities/Acopio.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD ACOPIO
+ * Archivo: src/domain/entities/Acopio.ts
+ * ============================================================================
+ * Representa un lote de compra de fruta realizado en provincia.
+ * Agrupa las jabas compradas, los gastos operativos incurridos (seleccionador,
+ * flete, descarga) y controla el ciclo de vida del lote hasta su liquidación total.
+ */
 
 import { EstadoAcopio } from '../constants/clasificacion.js';
 import { ValidationError } from '../errors/DomainError.js';
@@ -52,6 +60,8 @@ export class Acopio {
     this.acopioId = props.acopioId;
     this.empresaId = props.empresaId;
     this.encargadoLote = props.encargadoLote.trim();
+
+    // Normaliza la fecha de compra a formato YYYY-MM-DD
     if (typeof props.fechaCompra === 'string') {
       this.fechaCompra = props.fechaCompra.includes('T')
         ? props.fechaCompra.split('T')[0]
@@ -61,6 +71,7 @@ export class Acopio {
     } else {
       this.fechaCompra = String(props.fechaCompra);
     }
+
     this._fechaLlegada = props.fechaLlegada ?? null;
     this.origen = props.origen.trim();
     this._fleteCosto = props.fleteCosto ?? 0;
@@ -71,6 +82,8 @@ export class Acopio {
     this.fechaCreacion = props.fechaCreacion ?? new Date();
     this.fechaActualizacion = props.fechaActualizacion ?? new Date();
   }
+
+  // --- Getters y Métodos de Negocio ---
 
   get gastos(): readonly any[] {
     return this._gastos;
@@ -96,14 +109,23 @@ export class Acopio {
     return this._jabas;
   }
 
+  /**
+   * Cantidad total de jabas contenidas en este lote.
+   */
   get totalJabas(): number {
     return this._jabas.reduce((sum, j) => sum + j.cantidadJabas, 0);
   }
 
+  /**
+   * Peso bruto acumulado de todas las jabas al momento del acopio.
+   */
   get totalPesoBruto(): number {
     return this._jabas.reduce((sum, j) => sum + j.pesoBruto, 0);
   }
 
+  /**
+   * Peso remanente actual disponible sin transformar ni vender.
+   */
   get totalPesoActual(): number {
     return Number(
       this._jabas
@@ -112,6 +134,9 @@ export class Acopio {
     );
   }
 
+  /**
+   * Verifica si todo el peso del lote ya fue vendido o transformado.
+   */
   estaAgotado(): boolean {
     return this._jabas.length > 0 && this.totalPesoActual === 0;
   }
@@ -136,6 +161,9 @@ export class Acopio {
     this._estado = 'Liquidado';
   }
 
+  /**
+   * Serialización controlada para presentación JSON en la API.
+   */
   toJSON() {
     return {
       acopioId: this.acopioId,

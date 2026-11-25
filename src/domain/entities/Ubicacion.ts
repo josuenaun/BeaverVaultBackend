@@ -1,4 +1,11 @@
-// Capa 1: Domain - src/domain/entities/Ubicacion.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD UBICACIÓN
+ * Archivo: src/domain/entities/Ubicacion.ts
+ * ============================================================================
+ * Representa un punto físico de almacenamiento o comercialización perteneciente
+ * a una empresa: Acopio (campo), Cámara de Frío o Puestos en Mercado Mayorista.
+ */
 
 import { TipoUbicacion, TIPOS_UBICACION } from '../constants/clasificacion.js';
 import { ValidationError } from '../errors/DomainError.js';

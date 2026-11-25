@@ -1,4 +1,14 @@
-// Capa 1: Domain - src/domain/entities/InventarioKilos.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD INVENTARIO EN KILOS
+ * Archivo: src/domain/entities/InventarioKilos.ts
+ * ============================================================================
+ * Representa el inventario neto disponible en kilogramos de una variedad y
+ * categoría de palta en una ubicación física determinada (puesto comercial).
+ *
+ * REGLA INQUEBRANTABLE DEL NEGOCIO:
+ * ¡NO EXISTE MERMA! El 100% del peso ingresado se suma directamente al stock.
+ */
 
 import { TipoPalta, validarClasificacion } from '../constants/clasificacion.js';
 import { ValidationError, BusinessRuleError } from '../errors/DomainError.js';
@@ -45,14 +55,21 @@ export class InventarioKilos {
     return this._kilosDisponibles;
   }
 
+  /**
+   * Ingresa stock en kilos proveniente de la transformación de jabas.
+   * Regla de negocio inquebrantable: NO HAY MERMA.
+   */
   ingresarStock(kilos: number): void {
     if (kilos <= 0) {
       throw new ValidationError('La cantidad de kilos a ingresar debe ser mayor a 0');
     }
-    // Regla de negocio inquebrantable: NO HAY MERMA.
     this._kilosDisponibles += kilos;
   }
 
+  /**
+   * Descuenta stock en kilos tras concretarse una venta mayorista.
+   * Lanza BusinessRuleError si se intenta vender más de lo disponible.
+   */
   descontarStock(kilos: number): void {
     if (kilos <= 0) {
       throw new ValidationError('La cantidad de kilos a descontar debe ser mayor a 0');

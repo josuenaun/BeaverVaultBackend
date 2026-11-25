@@ -1,6 +1,14 @@
-// Capa 1: Domain - src/domain/entities/Fiado.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD FIADO (CRÉDITO Y DEUDA)
+ * Archivo: src/domain/entities/Fiado.ts
+ * ============================================================================
+ * Gestiona el crédito otorgado a un cliente deudor.
+ * Registra el motivo de la deuda, el saldo actual, la fecha máxima de advertencia
+ * y transiciona de estado ('Pendiente', 'Pagado', 'Vencido').
+ */
 
-import { EstadoFiado, ESTADOS_FIADO } from '../constants/clasificacion.js';
+import { EstadoFiado } from '../constants/clasificacion.js';
 import { ValidationError } from '../errors/DomainError.js';
 
 export interface FiadoProps {

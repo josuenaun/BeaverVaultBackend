@@ -1,4 +1,12 @@
-// Capa 1: Domain - src/domain/entities/Jaba.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD JABA
+ * Archivo: src/domain/entities/Jaba.ts
+ * ============================================================================
+ * Representa un grupo o lote de jabas (bultos) de una misma variedad, categoría
+ * y código de color. Lleva el control del peso bruto inicial y del peso actual
+ * disponible conforme se va vendiendo o transformando a kilogramos.
+ */
 
 import { TipoPalta, EstadoJaba, validarClasificacion } from '../constants/clasificacion.js';
 import { ValidationError } from '../errors/DomainError.js';
@@ -59,6 +67,8 @@ export class Jaba {
     this.fechaActualizacion = props.fechaActualizacion ?? new Date();
   }
 
+  // --- Getters y Métodos de Operación ---
+
   get ubicacionId(): string | null {
     return this._ubicacionId;
   }
@@ -71,6 +81,10 @@ export class Jaba {
     return this._estado;
   }
 
+  /**
+   * Descuenta una cantidad de kilos de la jaba.
+   * Si el remanente llega a 0, la jaba pasa automáticamente a 'Convertida_Kilos'.
+   */
   descontarPeso(kilos: number): void {
     if (kilos <= 0) {
       throw new ValidationError('La cantidad de kilos a descontar debe ser mayor a 0');
@@ -81,6 +95,9 @@ export class Jaba {
     }
   }
 
+  /**
+   * Traslada físicamente la jaba a una nueva ubicación de almacén o puesto.
+   */
   trasladar(nuevaUbicacionId: string): void {
     if (!nuevaUbicacionId) {
       throw new ValidationError('El ID de la nueva ubicación es requerido');

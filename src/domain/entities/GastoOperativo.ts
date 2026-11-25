@@ -1,4 +1,11 @@
-// Capa 1: Domain - src/domain/entities/GastoOperativo.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD GASTO OPERATIVO
+ * Archivo: src/domain/entities/GastoOperativo.ts
+ * ============================================================================
+ * Registra cualquier egreso operativo incurrido durante el ciclo logístico
+ * (pago a seleccionadores en campo, flete terrestre a Lima, o cuadrilla de descarga).
+ */
 
 import { TipoGasto, TIPOS_GASTO } from '../constants/clasificacion.js';
 import { ValidationError } from '../errors/DomainError.js';

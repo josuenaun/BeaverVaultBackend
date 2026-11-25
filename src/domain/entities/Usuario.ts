@@ -1,4 +1,11 @@
-// Capa 1: Domain - src/domain/entities/Usuario.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD USUARIO
+ * Archivo: src/domain/entities/Usuario.ts
+ * ============================================================================
+ * Representa al personal operativo (vendedor, acopiador, administrador de sede)
+ * adscrito a una empresa y con un rol específico asignado.
+ */
 
 import { ValidationError } from '../errors/DomainError.js';
 

@@ -1,4 +1,11 @@
-// Capa 2: Application - src/application/use-cases/acopio/RegistrarGastoSeleccionadorUseCase.ts
+/**
+ * ============================================================================
+ * CAPA 2: APPLICATION — CASO DE USO: REGISTRAR GASTO SELECCIONADOR
+ * Archivo: src/application/use-cases/acopio/RegistrarGastoSeleccionadorUseCase.ts
+ * ============================================================================
+ * Calcula y registra la liquidación monetaria al personal de selección
+ * en campo que clasifica la fruta por jaba (tarifa × cantidadJabas).
+ */
 
 import { GastoOperativo } from '../../../domain/entities/GastoOperativo.js';
 import { IGastoOperativoRepository } from '../../../domain/repositories/IGastoOperativoRepository.js';
@@ -25,6 +32,7 @@ export class RegistrarGastoSeleccionadorUseCase {
       throw new ValidationError('La tarifa por jaba debe ser mayor a 0');
     }
 
+    // Calcula el total = cantidad × tarifa
     const montoTotal = Number((input.cantidadJabas * input.tarifaPorJaba).toFixed(2));
     const concepto = input.concepto ?? `Pago a seleccionador (${input.nombreReceptor}) por ${input.cantidadJabas} jabas`;
 

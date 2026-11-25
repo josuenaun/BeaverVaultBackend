@@ -1,4 +1,11 @@
-// Capa 2: Application - src/application/use-cases/lima/DistribuirUbicacionUseCase.ts
+/**
+ * ============================================================================
+ * CAPA 2: APPLICATION — CASO DE USO: DISTRIBUIR UBICACIÓN DE JABAS
+ * Archivo: src/application/use-cases/lima/DistribuirUbicacionUseCase.ts
+ * ============================================================================
+ * Mueve un lote de jabas físicamente hacia otra ubicación (ej. Cámara de Frío,
+ * Puesto Principal o Puesto Contingencia) y actualiza el stock correspondiente.
+ */
 
 import { IJabaRepository } from '../../../domain/repositories/IJabaRepository.js';
 import { IAcopioRepository } from '../../../domain/repositories/IAcopioRepository.js';
@@ -26,6 +33,7 @@ export class DistribuirUbicacionUseCase {
 
     const ubicacionAnteriorId = jaba.ubicacionId;
 
+    // Actualiza la ubicación y asegura estado Almacenada
     jaba.trasladar(input.ubicacionId);
     await this.jabaRepo.updateUbicacion(input.jabaId, input.ubicacionId);
     await this.jabaRepo.updateEstado(input.jabaId, 'Almacenada');
@@ -34,7 +42,7 @@ export class DistribuirUbicacionUseCase {
       await this.acopioRepo.updateEstado(jaba.acopioId, 'Recibido', new Date());
     }
 
-    // Reubicar kilos en la base de datos PostgreSQL (inventarios_kilos)
+    // Si ya existía inventario en kilos y se cambió de ubicación, reubica los kilos en PostgreSQL
     if (this.inventarioRepo && ubicacionAnteriorId && ubicacionAnteriorId !== input.ubicacionId) {
       const invOrigen = await this.inventarioRepo.findByUbicacionYPalta(
         ubicacionAnteriorId,

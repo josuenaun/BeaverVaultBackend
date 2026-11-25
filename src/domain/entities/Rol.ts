@@ -1,4 +1,11 @@
-// Capa 1: Domain - src/domain/entities/Rol.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD ROL
+ * Archivo: src/domain/entities/Rol.ts
+ * ============================================================================
+ * Perfil de permisos de acceso asignable a los usuarios de la plataforma
+ * (ej. 'Administrador', 'Vendedor', 'Acopiador').
+ */
 
 import { ValidationError } from '../errors/DomainError.js';
 

@@ -1,4 +1,11 @@
-// Capa 1: Domain - src/domain/entities/Empresa.ts
+/**
+ * ============================================================================
+ * CAPA 1: DOMAIN — ENTIDAD EMPRESA (TENANT)
+ * Archivo: src/domain/entities/Empresa.ts
+ * ============================================================================
+ * Representa una empresa o razón social en el sistema (soporte Multi-Tenant).
+ * Todo el inventario, usuarios, acopios y ventas se encuentran aislados por empresaId.
+ */
 
 import { ValidationError } from '../errors/DomainError.js';
 

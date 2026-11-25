@@ -1,4 +1,16 @@
-// Capa 2: Application - src/application/use-cases/ventas/RegistrarVentaKilosUseCase.ts
+/**
+ * ============================================================================
+ * CAPA 2: APPLICATION — CASO DE USO: REGISTRAR VENTA EN KILOS
+ * Archivo: src/application/use-cases/ventas/RegistrarVentaKilosUseCase.ts
+ * ============================================================================
+ * Factura y despacha palta estrictamente por kilogramos en el puesto.
+ *
+ * Flujo de ejecución:
+ * 1. Valida y descuenta stock disponible de la tabla inventarios_kilos.
+ * 2. Aplica algoritmo FIFO imputando los kilos vendidos a las jabas activas más antiguas.
+ * 3. Si el peso remanente del lote de acopio llega a cero, lo pasa a 'Liquidado'.
+ * 4. Guarda la venta y sus detalles dentro de una transacción.
+ */
 
 import { Venta, DetalleVenta } from '../../../domain/entities/Venta.js';
 import { IVentaRepository } from '../../../domain/repositories/IVentaRepository.js';
@@ -23,7 +35,7 @@ export class RegistrarVentaKilosUseCase {
 
     const detalleEntities: DetalleVenta[] = [];
 
-    // Validar y descontar stock por cada item
+    // Validar y descontar stock por cada item vendido
     for (const item of input.detalles) {
       const inventario = await this.inventarioRepo.findByUbicacionYPalta(
         input.ubicacionId,
@@ -37,10 +49,11 @@ export class RegistrarVentaKilosUseCase {
         );
       }
 
+      // Descuenta el stock en kilos (lanza BusinessRuleError si es insuficiente)
       inventario.descontarStock(item.kilosVendidos);
       await this.inventarioRepo.save(inventario);
 
-      // Algoritmo FIFO: Imputar venta a jabas y acopios activos en la ubicación
+      // Algoritmo FIFO: Imputar venta a jabas y acopios activos más antiguos en la ubicación
       if (this.jabaRepo && this.acopioRepo) {
         let kilosPendientes = item.kilosVendidos;
         const jabasActivas = await this.jabaRepo.findActivasPorUbicacionYPalta(
@@ -81,6 +94,7 @@ export class RegistrarVentaKilosUseCase {
       );
     }
 
+    // Instancia y guarda la cabecera de la venta con sus detalles
     const venta = new Venta({
       empresaId: input.empresaId,
       ubicacionId: input.ubicacionId,

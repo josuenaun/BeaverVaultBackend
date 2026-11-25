@@ -1,4 +1,15 @@
-// Capa 2: Application - src/application/use-cases/auth/LoginSuperAdminUseCase.ts
+/**
+ * ============================================================================
+ * CAPA 2: APPLICATION — CASO DE USO: LOGIN UNIFICADO
+ * Archivo: src/application/use-cases/auth/LoginSuperAdminUseCase.ts
+ * ============================================================================
+ * Autentica usuarios contra el sistema con doble fallback:
+ * 1. Primero busca en la tabla 'super_administradores'. Si coincide y es válido,
+ *    genera token JWT con rol 'SUPER_ADMIN'.
+ * 2. Si no existe allí, busca en la tabla 'usuarios' (personal de empresa). Si coincide,
+ *    genera token JWT con rol 'USUARIO'.
+ * 3. Si no coincide en ninguna o la contraseña no calza con bcrypt, deniega el acceso.
+ */
 
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
