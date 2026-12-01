@@ -49,7 +49,7 @@ export function createApp(db: Pool): Express {
     apiReference({
       theme: 'purple',
       layout: 'modern',
-      content: openApiDocument, // <-- Antes estaba anidado dentro de spec: { content: ... }
+      content: openApiDocument, 
     })
   );
 
